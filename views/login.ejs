@@ -1,0 +1,23 @@
+<%- include('partials/header') %>
+  <section class="auth-section container">
+    <div class="auth-card card">
+      <h2>Welcome back</h2>
+      <p>Login to continue shopping with Stellar Market.</p>
+      <% if (error) { %>
+        <p class="alert"><%= error %></p>
+      <% } %>
+      <form action="/login" method="POST">
+        <label>
+          Email address
+          <input type="email" name="email" required />
+        </label>
+        <label>
+          Password
+          <input type="password" name="password" required />
+        </label>
+        <button type="submit" class="button primary">Login</button>
+      </form>
+      <p class="auth-footer">Don&rsquo;t have an account? <a href="/register">Register now</a></p>
+    </div>
+  </section>
+<%- include('partials/footer') %>

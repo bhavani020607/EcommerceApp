@@ -1,0 +1,27 @@
+<%- include('partials/header') %>
+  <section class="auth-section container">
+    <div class="auth-card card">
+      <h2>Create account</h2>
+      <p>Register securely and start shopping with ease.</p>
+      <% if (error) { %>
+        <p class="alert"><%= error %></p>
+      <% } %>
+      <form action="/register" method="POST">
+        <label>
+          Full name
+          <input type="text" name="name" required />
+        </label>
+        <label>
+          Email address
+          <input type="email" name="email" required />
+        </label>
+        <label>
+          Password
+          <input type="password" name="password" required />
+        </label>
+        <button type="submit" class="button primary">Register</button>
+      </form>
+      <p class="auth-footer">Already have an account? <a href="/login">Login here</a></p>
+    </div>
+  </section>
+<%- include('partials/footer') %>

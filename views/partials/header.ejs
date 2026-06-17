@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stellar Market</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">Stellar Market</a>
+      <form action="/search" method="GET" class="search-form">
+        <input type="search" name="q" placeholder="Search products..." value="<%= typeof search !== 'undefined' ? search : '' %>" />
+        <button type="submit">Search</button>
+      </form>
+      <nav class="nav-links">
+        <a href="/">Home</a>
+        <% if (user && user.role === 'admin') { %>
+          <a href="/admin">Admin</a>
+        <% } %>
+        <a href="/cart">Cart (<%= cartCount %>)</a>
+        <% if (user) { %>
+          <a href="/orders">Orders</a>
+          <a href="/logout" class="button secondary">Logout</a>
+        <% } else { %>
+          <a href="/login">Login</a>
+          <a href="/register" class="button secondary">Register</a>
+        <% } %>
+      </nav>
+    </div>
+  </header>
+  <main class="page-content">

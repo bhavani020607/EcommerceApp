@@ -1,0 +1,71 @@
+<%- include('partials/header') %>
+  <section class="container section-head admin-head">
+    <div>
+      <p class="eyebrow">Admin dashboard</p>
+      <h2>Product & order management</h2>
+    </div>
+  </section>
+
+  <section class="container admin-grid">
+    <div class="admin-panel card">
+      <h3>Add new product</h3>
+      <form action="/admin/product" method="POST" class="admin-form">
+        <label>Title<input type="text" name="title" required /></label>
+        <label>Description<textarea name="description" rows="4" required></textarea></label>
+        <label>Price<input type="number" name="price" min="0" step="0.01" required /></label>
+        <label>Inventory<input type="number" name="inventory" min="0" step="1" required /></label>
+        <label>Category<input type="text" name="category" required /></label>
+        <label>Image URL<input type="url" name="image" required /></label>
+        <button type="submit" class="button primary">Create product</button>
+      </form>
+    </div>
+
+    <div class="admin-panel card">
+      <h3>Products</h3>
+      <div class="admin-table">
+        <% products.forEach((product) => { %>
+          <div class="admin-row">
+            <div>
+              <strong><%= product.title %></strong>
+              <p class="admin-meta"><%= product.category %> · $<%= product.price.toFixed(2) %> · <%= product.inventory %> in stock</p>
+            </div>
+            <form action="/admin/product/remove" method="POST">
+              <input type="hidden" name="productId" value="<%= product.id %>" />
+              <button type="submit" class="button secondary small">Delete</button>
+            </form>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <section class="container admin-orders-section">
+    <div class="card">
+      <h3>Recent orders</h3>
+      <% if (orders.length === 0) { %>
+        <p class="alert">No orders have been placed yet.</p>
+      <% } else { %>
+        <% orders.forEach((order) => { %>
+          <div class="order-card admin-order-card">
+            <div class="order-card-header">
+              <div>
+                <p class="eyebrow">Order #<%= order.id %></p>
+                <h3>$<%= order.total.toFixed(2) %></h3>
+              </div>
+              <span><%= new Date(order.created_at).toLocaleString() %></span>
+            </div>
+            <div class="order-details">
+              <p><strong>Customer:</strong> <%= order.user_name %> (<%= order.user_email %>)</p>
+              <% order.items.forEach((item) => { %>
+                <div class="order-item-row">
+                  <span><%= item.quantity %> x <%= item.title %></span>
+                  <span>$<%= (item.quantity * item.price).toFixed(2) %></span>
+                </div>
+              <% }) %>
+            </div>
+          </div>
+        <% }) %>
+      <% } %>
+    </div>
+  </section>
+<%- include('partials/footer') %>

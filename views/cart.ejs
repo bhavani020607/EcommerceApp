@@ -1,0 +1,52 @@
+<%- include('partials/header') %>
+  <section class="container section-head">
+    <div>
+      <p class="eyebrow">Shopping cart</p>
+      <h2>Your selected items</h2>
+    </div>
+  </section>
+
+  <section class="container cart-section">
+    <% if (cartItems.length === 0) { %>
+      <div class="empty-state">
+        <h3>Your cart is empty.</h3>
+        <p>Browse products and add items to get started.</p>
+        <a href="/" class="button primary">Continue shopping</a>
+      </div>
+    <% } else { %>
+      <div class="cart-table">
+        <% cartItems.forEach((item) => { %>
+          <div class="cart-item">
+            <img src="<%= item.image %>" alt="<%= item.title %>" onerror="this.onerror=null;this.src='/images/placeholder.svg'" />
+            <div class="cart-item-details">
+              <h3><a href="/product/<%= item.id %>"><%= item.title %></a></h3>
+              <p><%= item.description %></p>
+              <div class="cart-item-meta">
+                <span>Quantity: <%= item.quantity %></span>
+                <span>Subtotal: $<%= item.subtotal.toFixed(2) %></span>
+              </div>
+            </div>
+            <form action="/cart/remove" method="POST">
+              <input type="hidden" name="productId" value="<%= item.id %>" />
+              <button type="submit" class="button secondary small">Remove</button>
+            </form>
+          </div>
+        <% }) %>
+      </div>
+      <div class="cart-summary">
+        <div>
+          <h3>Order summary</h3>
+          <p>Total: <strong>$<%= total.toFixed(2) %></strong></p>
+        </div>
+        <div class="cart-actions">
+          <% if (user) { %>
+            <a href="/checkout" class="button primary">Continue to checkout</a>
+          <% } else { %>
+            <a href="/login" class="button primary">Login to checkout</a>
+          <% } %>
+          <a href="/" class="button secondary">Continue shopping</a>
+        </div>
+      </div>
+    <% } %>
+  </section>
+<%- include('partials/footer') %>

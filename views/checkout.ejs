@@ -1,0 +1,43 @@
+<%- include('partials/header') %>
+  <section class="container section-head">
+    <div>
+      <p class="eyebrow">Secure checkout</p>
+      <h2>Review your order</h2>
+    </div>
+  </section>
+
+  <section class="container checkout-section">
+    <div class="checkout-summary">
+      <h3>Items</h3>
+      <% cartItems.forEach((item) => { %>
+        <div class="checkout-item">
+          <span><%= item.quantity %> x <a href="/product/<%= item.id %>"><%= item.title %></a></span>
+          <span>$<%= item.subtotal.toFixed(2) %></span>
+        </div>
+      <% }) %>
+      <div class="checkout-total">
+        <span>Total</span>
+        <strong>$<%= total.toFixed(2) %></strong>
+      </div>
+    </div>
+    <div class="checkout-form card">
+      <h3>Payment & shipping</h3>
+      <p>This demo app accepts orders without real payment processing.</p>
+      <form action="/checkout" method="POST">
+        <label>
+          Full name
+          <input type="text" name="fullname" value="<%= user.name %>" readonly />
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" value="<%= user.email %>" readonly />
+        </label>
+        <label>
+          Shipping address
+          <input type="text" name="address" placeholder="Enter delivery address" required />
+        </label>
+        <button type="submit" class="button primary">Place order</button>
+      </form>
+    </div>
+  </section>
+<%- include('partials/footer') %>

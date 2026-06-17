@@ -1,0 +1,25 @@
+<%- include('partials/header') %>
+  <section class="product-hero container">
+    <div class="product-hero-image">
+      <img src="<%= product.image %>" alt="<%= product.title %>" onerror="this.onerror=null;this.src='/images/placeholder.svg'" />
+    </div>
+    <div class="product-hero-copy">
+      <span class="eyebrow">Product details</span>
+      <h1><%= product.title %></h1>
+      <p class="product-description"><%= product.description %></p>
+      <div class="product-info-bar">
+        <span class="price">$<%= product.price.toFixed(2) %></span>
+        <span><%= product.inventory %> available</span>
+      </div>
+      <form action="/cart/add" method="POST" class="product-actions">
+        <input type="hidden" name="productId" value="<%= product.id %>" />
+        <label>
+          Quantity
+          <input name="quantity" type="number" value="1" min="1" max="<%= product.inventory %>" />
+        </label>
+        <button type="submit" class="button primary">Add to cart</button>
+      </form>
+      <a href="/cart" class="button secondary">View cart</a>
+    </div>
+  </section>
+<%- include('partials/footer') %>

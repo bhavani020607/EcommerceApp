@@ -1,0 +1,11 @@
+<%- include('partials/header') %>
+  <section class="container success-section">
+    <div class="card success-card">
+      <h2>Order confirmed</h2>
+      <p>Your order has been placed successfully.</p>
+      <p class="order-id">Order ID: <strong>#<%= orderId %></strong></p>
+      <a href="/orders" class="button primary">View orders</a>
+      <a href="/" class="button secondary">Continue shopping</a>
+    </div>
+  </section>
+<%- include('partials/footer') %>

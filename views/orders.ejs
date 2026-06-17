@@ -1,0 +1,40 @@
+<%- include('partials/header') %>
+  <section class="container section-head">
+    <div>
+      <p class="eyebrow">Order history</p>
+      <h2>Your recent purchases</h2>
+    </div>
+  </section>
+
+  <section class="container orders-section">
+    <% if (orders.length === 0) { %>
+      <div class="empty-state">
+        <h3>No orders yet.</h3>
+        <p>Start shopping to build your order history.</p>
+        <a href="/" class="button primary">Shop products</a>
+      </div>
+    <% } else { %>
+      <div class="order-list">
+        <% orders.forEach((order) => { %>
+          <div class="order-card card">
+            <div class="order-card-header">
+              <div>
+                <p class="eyebrow">Order #<%= order.id %></p>
+                <h3>$<%= order.total.toFixed(2) %></h3>
+              </div>
+              <span><%= new Date(order.created_at).toLocaleDateString() %></span>
+            </div>
+            <div class="order-items">
+              <% order.items.forEach((item) => { %>
+                <div class="order-item-row">
+                  <span><%= item.quantity %> x <%= item.title %></span>
+                  <span>$<%= (item.quantity * item.price).toFixed(2) %></span>
+                </div>
+              <% }) %>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
+  </section>
+<%- include('partials/footer') %>

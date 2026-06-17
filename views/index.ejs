@@ -1,0 +1,59 @@
+<%- include('partials/header') %>
+  <section class="hero-section">
+    <div class="hero-copy">
+      <p class="eyebrow">Shop smarter today</p>
+      <h1>Discover quality products for home, work, and life.</h1>
+      <p>Browse curated selections, add to cart, and checkout with a fast and polished shopping experience.</p>
+      <div class="hero-actions">
+        <a href="#products" class="button primary">Shop products</a>
+        <a href="/cart" class="button secondary">View cart</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=900&q=80" alt="Modern shopping display" />
+    </div>
+  </section>
+
+  <% if (categories && categories.length) { %>
+    <section class="container category-filters">
+      <div class="category-list">
+        <a href="/" class="category-pill <%= !selectedCategory ? 'active' : '' %>">All</a>
+        <% categories.forEach((cat) => { %>
+          <a href="/category/<%= encodeURIComponent(cat.category) %>" class="category-pill <%= selectedCategory === cat.category ? 'active' : '' %>"><%= cat.category %></a>
+        <% }) %>
+      </div>
+    </section>
+  <% } %>
+
+  <section id="products" class="product-grid-section">
+    <div class="container section-head">
+      <div>
+        <p class="eyebrow"><%= selectedCategory ? selectedCategory : 'Featured collection' %></p>
+        <h2><%= selectedCategory ? `${selectedCategory} picks` : 'Premium picks for your day-to-day needs' %></h2>
+      </div>
+    </div>
+    <div class="product-grid">
+      <% products.forEach((product) => { %>
+        <article class="product-card">
+          <a href="/product/<%= product.id %>">
+            <div class="product-image">
+              <img src="<%= product.image %>" alt="<%= product.title %>" onerror="this.onerror=null;this.src='/images/placeholder.svg'" />
+            </div>
+          </a>
+          <div class="product-details">
+            <h3><a href="/product/<%= product.id %>"><%= product.title %></a></h3>
+            <p><%= product.description %></p>
+            <div class="product-meta">
+              <span class="price">$<%= product.price.toFixed(2) %></span>
+              <span class="inventory"><%= product.inventory %> in stock</span>
+            </div>
+            <form action="/cart/add" method="POST" class="card-action">
+              <input type="hidden" name="productId" value="<%= product.id %>" />
+              <button type="submit" class="button primary">Add to cart</button>
+            </form>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  </section>
+<%- include('partials/footer') %>
